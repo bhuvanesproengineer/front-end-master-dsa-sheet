@@ -1,6 +1,8 @@
 const { useState, useEffect, useMemo, useCallback } = React;
 const { Check, ChevronDown, ChevronRight, ExternalLink, Search, RotateCcw } = LucideReact;
 
+const API_BASE_URL = 'https://backend-master-dsa-sheet.onrender.com';
+
 // ---------------------------------------------------------------------------
 // Data: 210 problems common to NeetCode 250 and Striver's A2Z Sheet (474)
 // ---------------------------------------------------------------------------
@@ -162,7 +164,7 @@ function App() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch('/api/solved');
+        const res = await fetch(`${API_BASE_URL}/api/solved`);
         if (!res.ok) throw new Error('DB fetch error');
         const idsArray = await res.json();
         if (!cancelled) {
@@ -192,10 +194,10 @@ function App() {
 
     try {
       if (isCurrentlySolved) {
-        const res = await fetch(`/api/solved/${id}`, { method: 'DELETE' });
+        const res = await fetch(`${API_BASE_URL}/api/solved/${id}`, { method: 'DELETE' });
         if (!res.ok) throw new Error('Failed to delete solved problem');
       } else {
-        const res = await fetch('/api/solved', {
+        const res = await fetch(`${API_BASE_URL}/api/solved`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id })
@@ -224,7 +226,7 @@ function App() {
     setSolved(new Set());
 
     try {
-      const res = await fetch('/api/solved/reset', { method: 'POST' });
+      const res = await fetch(`${API_BASE_URL}/api/solved/reset`, { method: 'POST' });
       if (!res.ok) throw new Error('Failed to reset problems');
       setDbOk(true);
     } catch (e) {
