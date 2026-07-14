@@ -58,25 +58,21 @@ export const LoginPage: React.FC = () => {
       }}>
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <div
+          <img
+            src="/logo.png"
+            alt="DSA Sheet Hub Logo"
             onClick={() => navigate('/')}
             style={{
-              width: 44,
-              height: 44,
+              width: 48,
+              height: 48,
               borderRadius: 12,
-              background: 'linear-gradient(135deg, #2dd4bf, #0ea5a0)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontWeight: 800,
-              color: '#04201c',
-              fontSize: 22,
+              objectFit: 'cover',
               margin: '0 auto 12px',
               cursor: 'pointer',
+              boxShadow: '0 4px 14px rgba(45, 212, 191, 0.3)',
+              display: 'block',
             }}
-          >
-            ∩
-          </div>
+          />
           <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 4px 0' }}>Welcome Back</h2>
           <p style={{ fontSize: 13, color: '#6b7480', margin: 0 }}>Log in to access your DSA Sheet Hub progress</p>
         </div>

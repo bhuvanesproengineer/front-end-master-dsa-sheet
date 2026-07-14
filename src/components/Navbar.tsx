@@ -76,21 +76,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => navigate(user ? '/dashboard' : '/')}
             style={{ display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }}
           >
-            <div style={{
-              width: 38,
-              height: 38,
-              borderRadius: 10,
-              background: 'linear-gradient(135deg, #2dd4bf, #0ea5a0)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontWeight: 800,
-              color: '#04201c',
-              fontSize: 18,
-              boxShadow: '0 4px 14px rgba(45, 212, 191, 0.3)',
-            }}>
-              ∩
-            </div>
+            <img
+              src="/logo.png"
+              alt="DSA Sheet Hub Logo"
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: 10,
+                objectFit: 'cover',
+                boxShadow: '0 4px 14px rgba(45, 212, 191, 0.3)',
+              }}
+            />
             <div>
               <h1 style={{ fontSize: 17, fontWeight: 700, letterSpacing: '-0.3px', margin: 0 }}>
                 DSA Sheet Hub

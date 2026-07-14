@@ -14,7 +14,8 @@ import {
   Instagram,
   Users,
   MessageSquare,
-  ExternalLink
+  ExternalLink,
+  Download
 } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
@@ -60,21 +61,25 @@ export const LandingPage: React.FC = () => {
         backdropFilter: 'blur(10px)',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{
-            width: 40,
-            height: 40,
-            borderRadius: 10,
-            background: 'linear-gradient(135deg, #2dd4bf, #0ea5a0)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontWeight: 800,
-            color: '#04201c',
-            fontSize: 20,
-            boxShadow: '0 4px 15px rgba(45, 212, 191, 0.3)',
-          }}>
-            ∩
-          </div>
+          <a
+            href="/logo.png"
+            download="DSA-Sheet-Hub-Logo.png"
+            title="Click to Download Logo"
+            style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}
+          >
+            <img
+              src="/logo.png"
+              alt="DSA Sheet Hub Logo"
+              style={{
+                width: 42,
+                height: 42,
+                borderRadius: 10,
+                objectFit: 'cover',
+                boxShadow: '0 4px 15px rgba(45, 212, 191, 0.3)',
+                cursor: 'pointer',
+              }}
+            />
+          </a>
           <div>
             <h1 style={{ fontSize: 18, fontWeight: 800, letterSpacing: '-0.3px', margin: 0, background: 'linear-gradient(to right, #ffffff, #2dd4bf)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
               DSA Sheet Hub
@@ -600,6 +605,26 @@ export const LandingPage: React.FC = () => {
               onMouseLeave={(e) => (e.currentTarget.style.color = '#e6e8eb')}
             >
               <Instagram size={14} /> Instagram
+            </a>
+
+            {/* Download Logo Button */}
+            <a
+              href="/logo.png"
+              download="DSA-Sheet-Hub-Logo.png"
+              title="Download official DSA Sheet Hub Logo"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                color: '#2dd4bf',
+                textDecoration: 'none',
+                transition: 'color 0.2s',
+                fontWeight: 600,
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = '#2dd4bf')}
+            >
+              <Download size={14} /> Download Logo
             </a>
 
             {/* Version */}
