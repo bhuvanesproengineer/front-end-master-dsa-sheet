@@ -1,7 +1,7 @@
 const { useState, useEffect, useMemo, useCallback } = React;
 const { Check, ChevronDown, ChevronRight, ExternalLink, Search, RotateCcw } = LucideReact;
 
-const API_BASE_URL = 'https://backend-master-dsa-sheet.onrender.com';
+const API_BASE_URL = 'https://dsasheet-98g8.onrender.com';
 
 // ---------------------------------------------------------------------------
 // Data: 210 problems common to NeetCode 250 and Striver's A2Z Sheet (474)
